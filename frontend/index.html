@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobScope — Smart Job Market Aggregator</title>
+    <!-- Google Fonts for Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-briefcase"></i> JobScope
+                </a>
+            </div>
+
+            <div class="nav-center">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#jobs-section" class="nav-link">Find Jobs</a>
+                <a href="#companies-section" class="nav-link">Companies</a>
+                <a href="#insights-section" class="nav-link">Market Insights</a>
+                <a href="#" class="nav-link">Career Resources</a>
+            </div>
+
+            <div class="nav-right">
+                <button id="theme-toggle" class="btn btn-icon" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+                <a href="#" class="nav-link" id="auth-btn">Sign In</a>
+                <a href="#" class="btn btn-primary">Post a Job</a>
+                <a href="#saved-section" class="nav-icon" title="Saved Jobs"><i class="fa-regular fa-bookmark"></i>
+                    <span id="saved-badge" class="badge">0</span></a>
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu">
+            <a href="#" class="mobile-link active">Home</a>
+            <a href="#jobs-section" class="mobile-link">Find Jobs</a>
+            <a href="#companies-section" class="mobile-link">Companies</a>
+            <a href="#insights-section" class="mobile-link">Market Insights</a>
+            <a href="#saved-section" class="mobile-link">Saved Jobs</a>
+            <a href="#" class="mobile-link">Sign In</a>
+            <a href="#" class="btn btn-primary w-100">Post a Job</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content fade-in">
+            <h1>Find Your Next Opportunity, All in One Place.</h1>
+            <p>Search thousands of jobs from multiple sources, compare opportunities, track market trends, and discover
+                the roles that match your skills.</p>
+
+            <div class="search-container">
+                <form id="hero-search-form" class="search-form">
+                    <div class="search-input-group">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="hero-keyword" placeholder="Job title, skill, or company">
+                    </div>
+                    <div class="search-divider"></div>
+                    <div class="search-input-group">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input type="text" id="hero-location" placeholder="City, state, or 'Remote'">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-search">Search Jobs</button>
+                    <button type="button" class="btn btn-icon advanced-search-toggle" title="Advanced Search"><i
+                            class="fa-solid fa-sliders"></i></button>
+                </form>
+
+                <!-- Advanced Search Panel -->
+                <div class="advanced-search-panel" id="advanced-search-panel">
+                    <div class="adv-grid">
+                        <div class="form-group">
+                            <label>Experience</label>
+                            <select id="adv-experience">
+                                <option value="">Any Experience</option>
+                                <option value="Fresher">Fresher</option>
+                                <option value="0-2 Years">0–2 Years</option>
+                                <option value="2-5 Years">2–5 Years</option>
+                                <option value="5+ Years">5+ Years</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Employment Type</label>
+                            <select id="adv-type">
+                                <option value="">Any Type</option>
+                                <option value="Full Time">Full Time</option>
+                                <option value="Part Time">Part Time</option>
+                                <option value="Contract">Contract</option>
+                                <option value="Internship">Internship</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Work Mode</label>
+                            <select id="adv-mode">
+                                <option value="">Any Mode</option>
+                                <option value="Remote">Remote</option>
+                                <option value="Hybrid">Hybrid</option>
+                                <option value="On-site">On-site</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-searches">
+                    <span>Popular Searches:</span>
+                    <button class="pill-btn">Software Engineer</button>
+                    <button class="pill-btn">Data Scientist</button>
+                    <button class="pill-btn">Cyber Security</button>
+                    <button class="pill-btn">DevOps Engineer</button>
+                    <button class="pill-btn">Frontend Developer</button>
+                    <button class="pill-btn">AI/ML Engineer</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="stats-container slide-up">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div>
+                <div class="stat-number" data-target="250000">0</div>
+                <div class="stat-label">Jobs Indexed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-building"></i></div>
+                <div class="stat-number" data-target="15000">0</div>
+                <div class="stat-label">Companies</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-network-wired"></i></div>
+                <div class="stat-number" data-target="40">0</div>
+                <div class="stat-label">Job Sources</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+                <div class="stat-number" data-target="95" data-suffix="%">0</div>
+                <div class="stat-label">Search Relevance</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Job Search Dashboard -->
+    <section class="dashboard-section" id="jobs-section">
+        <div class="dashboard-container">
+            <!-- Filter Sidebar -->
+            <aside class="filter-sidebar fade-in">
+                <div class="filter-header">
+                    <h2>Filter Jobs</h2>
+                    <button id="clear-filters-btn" class="btn-clear">Clear All</button>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Location</h3>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="India" class="filter-loc"> India</label>
+                        <label><input type="checkbox" value="Remote" class="filter-loc"> Remote</label>
+                        <label><input type="checkbox" value="Kolkata" class="filter-loc"> Kolkata</label>
+                        <label><input type="checkbox" value="Bengaluru" class="filter-loc"> Bengaluru</label>
+                        <label><input type="checkbox" value="Hyderabad" class="filter-loc"> Hyderabad</label>
+                        <label><input type="checkbox" value="Pune" class="filter-loc"> Pune</label>
+                        <label><input type="checkbox" value="Delhi NCR" class="filter-loc"> Delhi NCR</label>
+                        <label><input type="checkbox" value="Mumbai" class="filter-loc"> Mumbai</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Job Type</h3>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="Full Time" class="filter-type"> Full Time</label>
+                        <label><input type="checkbox" value="Part Time" class="filter-type"> Part Time</label>
+                        <label><input type="checkbox" value="Internship" class="filter-type"> Internship</label>
+                        <label><input type="checkbox" value="Contract" class="filter-type"> Contract</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Experience</h3>
+                    <div class="checkbox-group">
+                        <label><input type="radio" name="exp" value="Fresher" class="filter-exp"> Fresher</label>
+                        <label><input type="radio" name="exp" value="0-2 Years" class="filter-exp"> 0–2 Years</label>
+                        <label><input type="radio" name="exp" value="2-5 Years" class="filter-exp"> 2–5 Years</label>
+                        <label><input type="radio" name="exp" value="5+ Years" class="filter-exp"> 5+ Years</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Minimum Salary (₹ LPA)</h3>
+                    <input type="range" id="filter-salary" min="0" max="50" value="0" class="salary-slider">
+                    <div class="salary-display">Any - <span id="salary-val">50</span>+ LPA</div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Work Mode</h3>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="Remote" class="filter-mode"> Remote</label>
+                        <label><input type="checkbox" value="Hybrid" class="filter-mode"> Hybrid</label>
+                        <label><input type="checkbox" value="On-site" class="filter-mode"> On-site</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Skills</h3>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="Java" class="filter-skill"> Java</label>
+                        <label><input type="checkbox" value="Python" class="filter-skill"> Python</label>
+                        <label><input type="checkbox" value="JavaScript" class="filter-skill"> JavaScript</label>
+                        <label><input type="checkbox" value="React" class="filter-skill"> React</label>
+                        <label><input type="checkbox" value="SQL" class="filter-skill"> SQL</label>
+                        <label><input type="checkbox" value="AWS" class="filter-skill"> AWS</label>
+                        <label><input type="checkbox" value="Machine Learning" class="filter-skill"> Machine
+                            Learning</label>
+                        <label><input type="checkbox" value="Cyber Security" class="filter-skill"> Cyber
+                            Security</label>
+                    </div>
+                </div>
+
+                <button id="apply-filters-btn" class="btn btn-primary w-100 mt-4">Apply Filters</button>
+            </aside>
+
+            <!-- Job Results -->
+            <main class="job-results">
+                <div class="results-header">
+                    <h2>Found <span id="job-count">0</span> jobs</h2>
+                    <div class="sort-container">
+                        <label for="sort-jobs">Sort by:</label>
+                        <select id="sort-jobs">
+                            <option value="relevance">Relevance</option>
+                            <option value="newest">Newest</option>
+                            <option value="salary-high">Salary: High to Low</option>
+                            <option value="salary-low">Salary: Low to High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="jobs-list" class="jobs-list">
+                    <!-- Job Cards inserted by JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state hidden">
+                    <div class="empty-icon"><i class="fa-regular fa-folder-open"></i></div>
+                    <h3>No jobs found</h3>
+                    <p>Try changing your filters or search terms.</p>
+                    <button class="btn btn-outline" id="empty-clear-filters">Clear Filters</button>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <!-- Pagination inserted by JS -->
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Saved Jobs / Recommended Section -->
+    <section class="secondary-content" id="saved-section">
+        <div class="container slide-up">
+            <h2>Saved Jobs</h2>
+            <div id="saved-jobs-list" class="saved-jobs-list">
+                <!-- Saved Jobs inserted by JS -->
+                <div class="empty-state-small" id="saved-empty">
+                    <p>You haven't saved any jobs yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container slide-up mt-8">
+            <h2>Recommended For You</h2>
+            <p class="subtitle">Because you searched recently</p>
+            <div id="recommended-list" class="jobs-list recommended-grid">
+                <!-- Recommended Jobs inserted by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Market Insights Section -->
+    <section class="insights-section" id="insights-section">
+        <div class="container fade-in">
+            <div class="section-heading text-center">
+                <h2>Job Market Insights</h2>
+                <p>Understand what employers are hiring for right now.</p>
+            </div>
+
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <h3>Most In-Demand Skills</h3>
+                    <div class="chart-bars">
+                        <div class="bar-row"><span class="bar-label">Python</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:95%"></div>
+                            </div><span class="bar-value">95%</span>
+                        </div>
+                        <div class="bar-row"><span class="bar-label">JavaScript</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:88%"></div>
+                            </div><span class="bar-value">88%</span>
+                        </div>
+                        <div class="bar-row"><span class="bar-label">SQL</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:82%"></div>
+                            </div><span class="bar-value">82%</span>
+                        </div>
+                        <div class="bar-row"><span class="bar-label">AWS</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:75%"></div>
+                            </div><span class="bar-value">75%</span>
+                        </div>
+                        <div class="bar-row"><span class="bar-label">React</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:70%"></div>
+                            </div><span class="bar-value">70%</span>
+                        </div>
+                        <div class="bar-row"><span class="bar-label">ML</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:65%"></div>
+                            </div><span class="bar-value">65%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <h3>Fastest Growing Roles</h3>
+                    <ul class="trend-list">
+                        <li><span class="trend-role">AI Engineer</span> <span class="trend-up"><i
+                                    class="fa-solid fa-arrow-trend-up"></i> +45%</span></li>
+                        <li><span class="trend-role">Data Scientist</span> <span class="trend-up"><i
+                                    class="fa-solid fa-arrow-trend-up"></i> +32%</span></li>
+                        <li><span class="trend-role">Cybersecurity Analyst</span> <span class="trend-up"><i
+                                    class="fa-solid fa-arrow-trend-up"></i> +28%</span></li>
+                        <li><span class="trend-role">Cloud Engineer</span> <span class="trend-up"><i
+                                    class="fa-solid fa-arrow-trend-up"></i> +25%</span></li>
+                        <li><span class="trend-role">DevOps Engineer</span> <span class="trend-up"><i
+                                    class="fa-solid fa-arrow-trend-up"></i> +20%</span></li>
+                    </ul>
+                </div>
+
+                <div class="insight-card">
+                    <h3>Popular Locations</h3>
+                    <div class="chart-bars">
+                        <div class="bar-row"><span class="bar-label">Bengaluru</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:90%"></div>
+                            </div>
+                        </div>
+                        <div class="bar-row"><span class="bar-label">Remote</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:85%"></div>
+                            </div>
+                        </div>
+                        <div class="bar-row"><span class="bar-label">Hyderabad</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:75%"></div>
+                            </div>
+                        </div>
+                        <div class="bar-row"><span class="bar-label">Pune</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:60%"></div>
+                            </div>
+                        </div>
+                        <div class="bar-row"><span class="bar-label">Mumbai</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:55%"></div>
+                            </div>
+                        </div>
+                        <div class="bar-row"><span class="bar-label">Delhi NCR</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Explorer -->
+    <section class="companies-section" id="companies-section">
+        <div class="container slide-up">
+            <div class="section-heading text-center">
+                <h2>Explore Top Companies</h2>
+                <p>Find opportunities at leading organizations</p>
+            </div>
+
+            <div class="company-grid">
+                <div class="company-card">
+                    <div class="comp-header">
+                        <div class="comp-logo bg-google">G</div>
+                        <div>
+                            <h4>Google</h4>
+                            <span class="comp-ind">Technology</span>
+                        </div>
+                    </div>
+                    <div class="comp-stats">
+                        <span><i class="fa-solid fa-briefcase"></i> 124 Open Positions</span>
+                        <span><i class="fa-solid fa-location-dot"></i> Bengaluru, Hyderabad</span>
+                    </div>
+                    <button class="btn btn-outline w-100">View Jobs</button>
+                </div>
+                <div class="company-card">
+                    <div class="comp-header">
+                        <div class="comp-logo bg-microsoft">M</div>
+                        <div>
+                            <h4>Microsoft</h4>
+                            <span class="comp-ind">Technology</span>
+                        </div>
+                    </div>
+                    <div class="comp-stats">
+                        <span><i class="fa-solid fa-briefcase"></i> 89 Open Positions</span>
+                        <span><i class="fa-solid fa-location-dot"></i> Hyderabad, Bengaluru</span>
+                    </div>
+                    <button class="btn btn-outline w-100">View Jobs</button>
+                </div>
+                <div class="company-card">
+                    <div class="comp-header">
+                        <div class="comp-logo bg-amazon">a</div>
+                        <div>
+                            <h4>Amazon</h4>
+                            <span class="comp-ind">E-commerce / Cloud</span>
+                        </div>
+                    </div>
+                    <div class="comp-stats">
+                        <span><i class="fa-solid fa-briefcase"></i> 210 Open Positions</span>
+                        <span><i class="fa-solid fa-location-dot"></i> Multiple Locations</span>
+                    </div>
+                    <button class="btn btn-outline w-100">View Jobs</button>
+                </div>
+                <div class="company-card">
+                    <div class="comp-header">
+                        <div class="comp-logo bg-tcs">T</div>
+                        <div>
+                            <h4>TCS</h4>
+                            <span class="comp-ind">IT Services</span>
+                        </div>
+                    </div>
+                    <div class="comp-stats">
+                        <span><i class="fa-solid fa-briefcase"></i> 450 Open Positions</span>
+                        <span><i class="fa-solid fa-location-dot"></i> Pan India</span>
+                    </div>
+                    <button class="btn btn-outline w-100">View Jobs</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Sources Section -->
+    <section class="sources-section">
+        <div class="container text-center fade-in">
+            <h2>One Search. Multiple Job Sources.</h2>
+            <div class="sources-grid">
+                <div class="source-card">LinkedIn</div>
+                <div class="source-card">Indeed</div>
+                <div class="source-card">Glassdoor</div>
+                <div class="source-card">Naukri</div>
+                <div class="source-card">Wellfound</div>
+                <div class="source-card">Internshala</div>
+            </div>
+            <p class="source-note">Job-source integrations can be connected through APIs or backend services in future
+                versions.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo footer-logo"><i class="fa-solid fa-briefcase"></i> JobScope</a>
+                <p>Smart job discovery and market intelligence for modern professionals.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <a href="#">Find Jobs</a>
+                <a href="#">Companies</a>
+                <a href="#">Market Insights</a>
+                <a href="#">Saved Jobs</a>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <a href="#">Career Guide</a>
+                <a href="#">Resume Tips</a>
+                <a href="#">Interview Preparation</a>
+                <a href="#">Salary Insights</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 JobScope. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Job Details Modal -->
+    <div class="modal-overlay" id="job-modal">
+        <div class="modal-content slide-up">
+            <button class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modal-body">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-content auth-modal-wrapper" style="max-width: 420px; padding: 0; overflow: hidden;">
+            <button class="modal-close auth-close-btn" id="auth-modal-close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="auth-modal-header" id="auth-modal-header-bg">
+                <h2 id="auth-modal-title">Welcome Back</h2>
+                <p id="auth-modal-subtitle">Sign in to unlock your dream career</p>
+            </div>
+            <div style="padding: 32px;">
+                <form id="auth-form">
+                    <div class="auth-input-group">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="auth-email" placeholder="Email address" required>
+                    </div>
+                    <div class="auth-input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="auth-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 auth-submit" id="auth-submit-btn">Sign In</button>
+                </form>
+                <div class="auth-divider"><span>or</span></div>
+                <div style="text-align: center;">
+                    <button type="button" class="auth-toggle-link" id="auth-toggle-btn">Don't have an account? <b>Sign Up</b></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Firebase JS SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <!-- Firebase Auth SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
